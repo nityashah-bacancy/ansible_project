@@ -23,4 +23,4 @@
     - name: Clone the project from github 
       ansible.builtin.git:
         repo: https://github.com/nityashah-bacancy/ansible_project.git
-        dest: /home/ubuntu
+        dest: /home/ubuntu/ansible_project
