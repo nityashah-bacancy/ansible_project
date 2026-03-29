@@ -24,3 +24,9 @@
       ansible.builtin.git:
         repo: https://github.com/nityashah-bacancy/ansible_project.git
         dest: /home/ubuntu/ansible_project
+
+    - name: Copy the project to nginx default location for serving 
+      ansible.builtin.copy:
+        src: /home/ubuntu/ansible_project/index.html 
+        dest: /var/www/html/index.html
+        remote_src: true
