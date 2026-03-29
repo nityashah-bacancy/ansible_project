@@ -1,0 +1,8 @@
+project:
+  hosts:
+    ec2_instance:
+      ansible_host: 3.110.186.188
+      ansible_connection: ssh 
+      ansible_user: ubuntu 
+      ansible_ssh_private_key_file: ~/Downloads/Bastion-key.pem
+

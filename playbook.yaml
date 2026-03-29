@@ -1,0 +1,30 @@
+- name: Setup the remote ec2 instance to host the project 
+  hosts: project 
+  become: true 
+
+  tasks: 
+
+    - name: Update the ec2 instance
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install the nginx in ec2 instance 
+      ansible.builtin.apt:
+        name: nginx 
+        state: latest 
+
+    - name: Start the nginx service 
+      ansible.builtin.service:
+        name: nginx 
+        state: started 
+        enabled: true
+
+
+    - name: Copy the project to nginx default serving location
+      ansible.builtin.copy:
+        src: ./index.html
+        dest: /var/www/html/index.html
+        owner: root 
+        group: root
+        mode: '0644'
